@@ -156,7 +156,7 @@ export default function Hero({ onOpenResume }) {
                   gap: '0.3rem',
                 }}
               >
-                <MapPin size={12} /> {PROFILE.location}
+                <MapPin size={12} /> Hyderabad, India
               </span>
             </div>
 

@@ -76,7 +76,7 @@ export default function AboutSection({ onOpenResume }) {
                       color: 'var(--accent-primary)',
                     }}
                   >
-                    {PROFILE.company} · {PROFILE.location}
+                    {PROFILE.company} · Hyderabad, India
                   </div>
                 </div>
               </div>
