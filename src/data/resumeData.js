@@ -20,8 +20,8 @@ export const PROFILE = {
   phone: '+91 9676428107',
   email: 'kamaleshbalcha@gmail.com',
   // Replace these placeholder links with your actual profile URLs when ready
-  linkedinUrl: 'https://www.linkedin.com/in/kamalesh-balcha',
-  linkedinLabel: 'linkedin.com/in/kamalesh-balcha',
+  linkedinUrl: 'https://www.linkedin.com/in/kamalesh-balcha-b74936286',
+  linkedinLabel: 'linkedin.com/in/kamalesh-balcha-b74936286',
   githubUrl: 'https://github.com/kamaleshbalcha',
   githubLabel: 'github.com/kamaleshbalcha',
   // Optional: place your photo at public/profile.jpg to show a portrait in Hero & About
