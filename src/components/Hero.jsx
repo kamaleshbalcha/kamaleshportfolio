@@ -41,7 +41,7 @@ export default function Hero({ onOpenResume }) {
     {
       num: WHY_ME.leftMetrics[1].value,
       title: 'Verified Certifications',
-      sub: 'ServiceNow CSA, Azure, Cisco & Cambridge',
+      sub: 'SAP Joule Studio, ServiceNow CSA, Azure, Cisco & Cambridge',
     },
     {
       num: WHY_ME.rightMetrics[0].value,

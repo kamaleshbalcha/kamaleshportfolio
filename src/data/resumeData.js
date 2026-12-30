@@ -51,7 +51,7 @@ export const WHY_ME = {
       label: 'CORE WEB & DATA SCIENCE PROJECTS',
     },
     {
-      value: '6',
+      value: '7',
       label: 'VERIFIED TECHNICAL CERTIFICATIONS',
     },
   ],
@@ -401,6 +401,15 @@ export const JOURNEY_MILESTONES = [
 export const CERTIFICATIONS = [
   {
     index: '01',
+    title: 'SAP Joule Studio',
+    subtitle: 'Issued on Dec 21, 2026 · Expires on Dec 22, 2027',
+    date: 'DEC 2026',
+    status: 'VERIFIED',
+    certificateUrl:
+      'https://drive.google.com/file/d/16zRoQZh_-WXVu1T3EqPNjkskYrBKhLzR/view?usp=sharing',
+  },
+  {
+    index: '02',
     title: 'ServiceNow Certified System Administrator (CSA)',
     subtitle: 'ServiceNow Platform Administration, ITSM & Change Management',
     date: 'FEB 2026',
@@ -409,7 +418,7 @@ export const CERTIFICATIONS = [
       'https://drive.google.com/file/d/1aH-RDGLmaW5mv7JoF2PJKPYZUc71wlsk/view',
   },
   {
-    index: '02',
+    index: '03',
     title: 'Microsoft Certified: Azure Fundamentals',
     subtitle: 'Core Azure Cloud Services, Architecture & Governance',
     date: 'JUN 2025',
@@ -418,7 +427,7 @@ export const CERTIFICATIONS = [
       'https://drive.google.com/file/d/1VjKaqFwobfqHdq7uCVldf6L4CkDGkV2b/view',
   },
   {
-    index: '03',
+    index: '04',
     title: 'Microsoft – AI Azure Internship Certificate',
     subtitle:
       '4-week internship on Azure Cloud, AI services, AI workflows, cloud deployment & intelligent cloud solutions',
@@ -428,7 +437,7 @@ export const CERTIFICATIONS = [
       'https://drive.google.com/file/d/1msR0GeTWhq2uwpbgykujSMvFfLeUMeoS/view?usp=sharing',
   },
   {
-    index: '04',
+    index: '05',
     title: 'Cisco Networking Academy – Networking Essentials',
     subtitle: 'TCP/IP Fundamentals, IPv4/IPv6 Addressing, DHCP & LAN Switching',
     date: 'JUL 2024',
@@ -437,7 +446,7 @@ export const CERTIFICATIONS = [
       'https://drive.google.com/file/d/1X1HBH82_BekHhxQZualIPFKgfNrCjURb/view',
   },
   {
-    index: '05',
+    index: '06',
     title: 'Cisco Networking Academy – Introduction to Packet Tracer',
     subtitle: 'Network Topology Simulation, Configuration & Troubleshooting',
     date: 'JUL 2024',
@@ -446,7 +455,7 @@ export const CERTIFICATIONS = [
       'https://drive.google.com/file/d/1GH5QO5_D85knuUMX1UdpKyn1i5YN1OER/view',
   },
   {
-    index: '06',
+    index: '07',
     title: 'Cambridge English – Linguaskill General (CEFR B1)',
     subtitle: 'Verified Professional English Communication Proficiency',
     date: 'MAY 2024',
