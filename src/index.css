@@ -1648,3 +1648,273 @@ button {
     padding-bottom: 0.2rem !important;
   }
 }
+
+/* ==========================================================================
+   Subtle 3D Animations Layer (preserves original layout & cool palette)
+   ========================================================================== */
+.ambient-3d-layer {
+  --par-x: 0px;
+  --par-y: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.float3d-anchor {
+  position: absolute;
+  transform: translate3d(var(--par-x), var(--par-y), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.42;
+}
+
+.float3d-anchor--cube {
+  top: 15vh;
+  right: 7vw;
+  width: 118px;
+  height: 118px;
+}
+
+.wire3d-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: wireCubeSpin 22s linear infinite;
+}
+
+.wire3d-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.04), rgba(129, 140, 248, 0.03));
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.12);
+}
+
+.wire3d-face--f { transform: translateZ(59px); }
+.wire3d-face--b { transform: rotateY(180deg) translateZ(59px); }
+.wire3d-face--r { transform: rotateY(90deg) translateZ(59px); }
+.wire3d-face--l { transform: rotateY(-90deg) translateZ(59px); }
+.wire3d-face--t { transform: rotateX(90deg) translateZ(59px); }
+.wire3d-face--d { transform: rotateX(-90deg) translateZ(59px); }
+
+@keyframes wireCubeSpin {
+  0% { transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(382deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+.float3d-anchor--gyro {
+  top: 52vh;
+  left: 4vw;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wire3d-gyro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wire3d-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+
+.wire3d-ring--1 {
+  width: 146px;
+  height: 146px;
+  animation: wireRing1 16s linear infinite;
+}
+
+.wire3d-ring--2 {
+  width: 112px;
+  height: 112px;
+  border-color: rgba(129, 140, 248, 0.46);
+  animation: wireRing2 12s linear infinite;
+}
+
+.wire3d-ring--3 {
+  width: 78px;
+  height: 78px;
+  border-style: dashed;
+  border-color: rgba(34, 211, 238, 0.42);
+  animation: wireRing3 9s linear infinite;
+}
+
+.wire3d-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.85);
+}
+
+@keyframes wireRing1 {
+  0% { transform: rotateX(68deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes wireRing2 {
+  0% { transform: rotateY(64deg) rotateX(20deg) rotateZ(0deg); }
+  100% { transform: rotateY(64deg) rotateX(20deg) rotateZ(-360deg); }
+}
+
+@keyframes wireRing3 {
+  0% { transform: rotateX(-55deg) rotateY(30deg) rotateZ(0deg); }
+  100% { transform: rotateX(-55deg) rotateY(30deg) rotateZ(360deg); }
+}
+
+.float3d-anchor--prism {
+  bottom: 12vh;
+  right: 8vw;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wire3d-prism {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: wirePrismBob 14s ease-in-out infinite alternate;
+}
+
+.wire3d-ring--p1 {
+  inset: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(129, 140, 248, 0.42);
+  transform: rotateX(45deg) rotateY(45deg);
+}
+
+.wire3d-ring--p2 {
+  inset: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.46);
+  transform: rotateX(-45deg) rotateY(-45deg);
+}
+
+@keyframes wirePrismBob {
+  0% { transform: translateY(0) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: translateY(-22px) rotateY(180deg) rotateZ(24deg); }
+}
+
+/* Scroll-triggered 3D depth reveal */
+.anim3d-reveal {
+  opacity: 0;
+  transform: perspective(1050px) translate3d(0, 28px, -28px) rotateX(6deg);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--anim3d-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--anim3d-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.anim3d-reveal--in {
+  opacity: 1;
+  transform: perspective(1050px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* Pointer-driven 3D tilt + cool holographic glare sheen */
+.anim3d-tilt-card {
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+.anim3d-tilt-card.anim3d-reveal--in {
+  transform: perspective(1000px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+}
+
+.anim3d-tilt-card--active {
+  z-index: 2;
+  transform: perspective(1000px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) translateZ(8px) !important;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 26px rgba(56, 189, 248, 0.14);
+}
+
+.anim3d-tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgba(56, 189, 248, 0.16),
+    rgba(129, 140, 248, 0.08) 34%,
+    transparent 66%
+  );
+}
+
+.anim3d-tilt-card--active::after {
+  opacity: 1;
+}
+
+/* Subtle 3D float on the Hero Studio Identity Pass */
+@keyframes heroCardFloat3D {
+  0%, 100% {
+    transform: perspective(1100px) translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(1100px) translateY(-8px) rotateX(1.6deg) rotateY(-1.8deg);
+  }
+}
+
+.telemetry-card.anim3d-reveal--in:not(.anim3d-tilt-card--active) {
+  animation: heroCardFloat3D 7s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+  .float3d-anchor--cube {
+    width: 78px;
+    height: 78px;
+    right: 4vw;
+  }
+  .wire3d-face--f { transform: translateZ(39px); }
+  .wire3d-face--b { transform: rotateY(180deg) translateZ(39px); }
+  .wire3d-face--r { transform: rotateY(90deg) translateZ(39px); }
+  .wire3d-face--l { transform: rotateY(-90deg) translateZ(39px); }
+  .wire3d-face--t { transform: rotateX(90deg) translateZ(39px); }
+  .wire3d-face--d { transform: rotateX(-90deg) translateZ(39px); }
+  .float3d-anchor--gyro {
+    opacity: 0.22;
+  }
+}
+
+@media print {
+  .ambient-3d-layer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-3d-layer,
+  .anim3d-tilt-card::after {
+    display: none !important;
+  }
+  .anim3d-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .telemetry-card {
+    animation: none !important;
+  }
+}

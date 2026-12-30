@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import WelcomeCurtain from './components/WelcomeCurtain';
+import Motion3DLayer from './components/Motion3DLayer';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -38,6 +39,8 @@ export default function App() {
         <div className="studio-orb studio-orb--one" />
         <div className="studio-orb studio-orb--two" />
       </div>
+
+      <Motion3DLayer />
 
       <div className="app-shell">
         <Navbar onOpenResume={() => setResumeOpen(true)} />
