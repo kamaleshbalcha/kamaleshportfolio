@@ -1,31 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ArrowUpRight,
-  Award,
-  Briefcase,
-  Cpu,
-  GraduationCap,
-  Home,
-  Layers,
-  Mail,
-  Menu,
-  Sparkles,
-  User,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/resumeData';
 
 const NAV_LINKS = [
-  { id: 'hero', label: 'Home', icon: Home },
-  { id: 'about', label: 'About', icon: User },
-  { id: 'education', label: 'Education', icon: GraduationCap },
-  { id: 'internships', label: 'Internships', icon: Briefcase },
-  { id: 'projects', label: 'Projects', icon: Layers },
-  { id: 'skills', label: 'Skills', icon: Cpu },
-  { id: 'certifications', label: 'Certifications', icon: Award },
-  { id: 'contact', label: 'Contact', icon: Mail },
+  { id: 'about', label: 'About' },
+  { id: 'education', label: 'Education' },
+  { id: 'internships', label: 'Internships' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ onOpenResume, motionEnabled, onToggleMotion }) {
+const CHAPTERS = [{ id: 'hero', label: 'Home' }, ...NAV_LINKS];
+
+export default function Navbar({ onOpenResume }) {
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState('hero');
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -38,7 +27,7 @@ export default function Navbar({ onOpenResume, motionEnabled, onToggleMotion }) 
 
       for (let i = NAV_LINKS.length - 1; i >= 0; i -= 1) {
         const el = document.getElementById(NAV_LINKS[i].id);
-        if (el && el.getBoundingClientRect().top <= 220) {
+        if (el && el.getBoundingClientRect().top <= 180) {
           setActiveId(NAV_LINKS[i].id);
           return;
         }
@@ -66,7 +55,6 @@ export default function Navbar({ onOpenResume, motionEnabled, onToggleMotion }) 
 
   return (
     <>
-      {/* Razor-thin top scroll progress beam */}
       <div className="top-progress" aria-hidden="true">
         <div
           className="top-progress-bar"
@@ -74,32 +62,28 @@ export default function Navbar({ onOpenResume, motionEnabled, onToggleMotion }) 
         />
       </div>
 
-      {/* Minimal Top Spatial Command Strip */}
-      <header className="top-strip-wrap">
-        <div className="top-strip">
-          <a href="#hero" className="nav-brand-spatial">
-            <span className="brand-cube-mark" aria-hidden="true" />
+      <header className="floating-nav-wrap">
+        <nav className="floating-nav" aria-label="Main navigation">
+          <a href="#hero" className="nav-brand">
             <span>Kamalesh Balcha</span>
           </a>
 
-          <div className="top-strip-center">
-            <span className="pulse-dot" />
-            <span>OPEN TO 2027 SOFTWARE &amp; CLOUD ROLES</span>
-          </div>
+          <ul className="nav-pills">
+            {NAV_LINKS.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  className={`nav-pill-link ${
+                    activeId === link.id ? 'nav-pill-link--active' : ''
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-          <div className="top-strip-actions">
-            <button
-              type="button"
-              onClick={onToggleMotion}
-              className={`motion-toggle-btn ${
-                motionEnabled ? 'motion-toggle-btn--on' : ''
-              }`}
-              title="Toggle 3D & ambient animations"
-            >
-              <Sparkles size={13} />
-              <span>{motionEnabled ? '3D Live' : '3D Calm'}</span>
-            </button>
-
+          <div className="nav-right">
             <button
               type="button"
               onClick={onOpenResume}
@@ -112,73 +96,86 @@ export default function Navbar({ onOpenResume, motionEnabled, onToggleMotion }) 
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="icon-pill-btn mobile-menu-btn"
-              aria-label="Open navigation menu"
+              aria-label="Open menu"
             >
               <Menu size={16} />
             </button>
           </div>
-        </div>
+        </nav>
       </header>
 
-      {/* Bottom Floating Spatial Dock (Desktop) */}
-      <nav className="spatial-dock-wrap" aria-label="Primary spatial navigation">
-        <div className="spatial-dock">
-          {NAV_LINKS.map((link) => {
-            const Icon = link.icon;
-            const isActive = activeId === link.id;
-            return (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`dock-item ${isActive ? 'dock-item--active' : ''}`}
-              >
-                <Icon size={14} className="dock-item-icon" />
-                <span>{link.label}</span>
-              </a>
-            );
-          })}
-        </div>
-      </nav>
+      {/* Desktop Right-Edge Chapter Scroll Rail */}
+      <aside className="chapter-rail" aria-label="Page sections">
+        {CHAPTERS.map((ch) => (
+          <a
+            key={ch.id}
+            href={`#${ch.id}`}
+            title={ch.label}
+            aria-label={`Jump to ${ch.label}`}
+            className={`chapter-dot ${
+              activeId === ch.id ? 'chapter-dot--active' : ''
+            }`}
+          />
+        ))}
+      </aside>
 
-      {/* Mobile Fullscreen Sheet */}
       <div
         className={`mobile-sheet ${drawerOpen ? 'mobile-sheet--open' : ''}`}
         aria-hidden={!drawerOpen}
       >
-        <div className="mobile-sheet-head">
-          <span className="nav-brand-spatial">
-            <span className="brand-cube-mark" aria-hidden="true" />
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <span className="nav-brand">
             <span>Kamalesh Balcha</span>
           </span>
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
             className="icon-pill-btn"
-            style={{ width: 40, height: 40, padding: 0, justifyContent: 'center' }}
+            style={{ width: 38, height: 38, padding: 0, justifyContent: 'center' }}
             aria-label="Close menu"
           >
             <X size={18} />
           </button>
         </div>
 
-        <div className="mobile-sheet-links">
-          {NAV_LINKS.map((link, idx) => {
-            const Icon = link.icon;
-            return (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => jumpTo(link.id)}
-                className={`mobile-nav-btn ${
-                  activeId === link.id ? 'mobile-nav-btn--active' : ''
-                }`}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          {NAV_LINKS.map((link, idx) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => jumpTo(link.id)}
+              style={{
+                textAlign: 'left',
+                border: 'none',
+                background: 'transparent',
+                color: 'var(--text-main)',
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.75rem',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'baseline',
+                gap: '0.9rem',
+                padding: '0.3rem 0',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.8rem',
+                  color: 'var(--accent-primary)',
+                }}
               >
-                <span className="mobile-nav-idx">0{idx + 1}</span>
-                <Icon size={18} />
-                <span>{link.label}</span>
-              </button>
-            );
-          })}
+                0{idx + 1}
+              </span>
+              <span>{link.label}</span>
+            </button>
+          ))}
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -191,13 +188,6 @@ export default function Navbar({ onOpenResume, motionEnabled, onToggleMotion }) 
             className="btn-aurora"
           >
             View Resume <ArrowUpRight size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={onToggleMotion}
-            className="btn-glass"
-          >
-            <Sparkles size={14} /> {motionEnabled ? '3D Live' : '3D Calm'}
           </button>
         </div>
       </div>
