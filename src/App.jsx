@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import WelcomeCurtain from './components/WelcomeCurtain';
+import SpatialBackdrop from './components/SpatialBackdrop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -14,9 +15,13 @@ import { ResumeModal, WorkLightboxModal } from './components/Modals';
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [motionEnabled, setMotionEnabled] = useState(true);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setMotionEnabled(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -31,26 +36,32 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <div className={motionEnabled ? 'motion-live' : 'motion-calm'}>
       <WelcomeCurtain />
-
-      <div className="studio-bg" aria-hidden="true">
-        <div className="studio-orb studio-orb--one" />
-        <div className="studio-orb studio-orb--two" />
-      </div>
+      <SpatialBackdrop motionEnabled={motionEnabled} />
 
       <div className="app-shell">
-        <Navbar onOpenResume={() => setResumeOpen(true)} />
+        <Navbar
+          onOpenResume={() => setResumeOpen(true)}
+          motionEnabled={motionEnabled}
+          onToggleMotion={() => setMotionEnabled((m) => !m)}
+        />
 
-        <main>
-          <Hero onOpenResume={() => setResumeOpen(true)} />
+        <main className="spatial-main">
+          <Hero
+            onOpenResume={() => setResumeOpen(true)}
+            motionEnabled={motionEnabled}
+          />
           <AboutSection onOpenResume={() => setResumeOpen(true)} />
           <EducationSection />
           <InternshipsSection />
           <ProjectStudio onSelectProject={(p) => setSelectedProject(p)} />
-          <SkillsMatrix />
+          <SkillsMatrix motionEnabled={motionEnabled} />
           <CertificationsVault />
-          <ContactComposer onOpenResume={() => setResumeOpen(true)} />
+          <ContactComposer
+            onOpenResume={() => setResumeOpen(true)}
+            motionEnabled={motionEnabled}
+          />
         </main>
       </div>
 
@@ -60,6 +71,6 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </>
+    </div>
   );
 }

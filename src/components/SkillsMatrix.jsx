@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Code2, Database, Network, Search, Workflow } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/resumeData';
+import SkillSphere3D from './SkillSphere3D';
+import { Reveal3D, Tilt3D } from './Tilt3D';
 
 const ICONS = {
   'web-programming': Code2,
@@ -9,7 +11,7 @@ const ICONS = {
   methodologies: Workflow,
 };
 
-export default function SkillsMatrix() {
+export default function SkillsMatrix({ motionEnabled }) {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
 
@@ -33,12 +35,12 @@ export default function SkillsMatrix() {
   return (
     <section id="skills" className="section-block">
       <div className="container">
-        <div className="section-head">
+        <Reveal3D className="section-head-asymmetric">
           <div>
-            <span className="kicker">SKILLS & CAPABILITIES</span>
+            <span className="kicker">05 · CAPABILITY MATRIX</span>
             <h2 className="display-h2">
               Technical stack{' '}
-              <span className="cursive-accent">built for versatility.</span>
+              <span className="cursive-accent">in orbital motion.</span>
             </h2>
           </div>
 
@@ -47,10 +49,10 @@ export default function SkillsMatrix() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter skills (e.g. Azure, TCP, Java)..."
+              placeholder="Filter skills (Azure, TCP, Java)..."
             />
           </label>
-        </div>
+        </Reveal3D>
 
         <div className="skills-toolbar">
           <div className="segmented-tabs" style={{ marginBottom: 0, flexWrap: 'wrap' }}>
@@ -78,97 +80,63 @@ export default function SkillsMatrix() {
           </div>
         </div>
 
-        <div className="skills-grid-2">
-          {categories.map((cat) => {
-            const Icon = ICONS[cat.id] || Code2;
-            return (
-              <article
-                key={cat.id}
-                className="glass-card glass-card--interactive skill-bento-card"
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'flex-start',
-                    gap: '0.75rem',
-                  }}
-                >
-                  <div>
-                    <span className="kicker" style={{ fontSize: '0.64rem' }}>
-                      <Icon size={13} /> {cat.eyebrow}
-                    </span>
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '1.35rem',
-                        margin: '0.35rem 0 0',
-                      }}
-                    >
-                      {cat.title}
-                    </h3>
-                  </div>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.7rem',
-                      color: 'var(--text-subtle)',
-                    }}
-                  >
-                    {cat.filteredItems.length} items
-                  </span>
-                </div>
+        {/* Split Layout: Draggable 3D Skill Sphere + Filterable Category Cards */}
+        <div className="skills-spatial-grid">
+          <Reveal3D variant="left">
+            <SkillSphere3D
+              categories={SKILL_CATEGORIES}
+              activeCategory={filter}
+              onSelectCategory={setFilter}
+              motionEnabled={motionEnabled}
+            />
+          </Reveal3D>
 
-                <p
-                  style={{
-                    color: 'var(--text-muted)',
-                    fontSize: '0.88rem',
-                    margin: 0,
-                  }}
-                >
-                  {cat.description}
-                </p>
-
-                {cat.hasPipeline && (
-                  <div
-                    style={{
-                      padding: '0.85rem',
-                      borderRadius: 14,
-                      background: 'var(--bg-pill)',
-                      border: '1px solid var(--border-subtle)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.62rem',
-                        color: 'var(--accent-primary)',
-                        marginBottom: '0.5rem',
-                      }}
-                    >
-                      {cat.pipelineLabel}
+          <div className="skills-stack-col">
+            {categories.map((cat, idx) => {
+              const Icon = ICONS[cat.id] || Code2;
+              return (
+                <Reveal3D key={cat.id} delay={idx * 70} variant="right">
+                  <Tilt3D maxTilt={6} className="glass-panel skill-orbit-card">
+                    <div className="skill-orbit-head">
+                      <div>
+                        <span className="kicker" style={{ fontSize: '0.62rem' }}>
+                          <Icon size={13} /> {cat.eyebrow}
+                        </span>
+                        <h3 className="skill-orbit-title">{cat.title}</h3>
+                      </div>
+                      <span className="count-pill">
+                        {cat.filteredItems.length}
+                      </span>
                     </div>
-                    <div className="pipe-flow">
-                      {cat.pipelineSteps.map((s) => (
-                        <span key={s.step} className="pipe-chip">
-                          {s.step}: {s.name}
+
+                    <p className="skill-orbit-desc">{cat.description}</p>
+
+                    {cat.hasPipeline && (
+                      <div className="skill-pipe-box">
+                        <div className="skill-pipe-label">{cat.pipelineLabel}</div>
+                        <div className="pipe-flow">
+                          {cat.pipelineSteps.map((s) => (
+                            <span key={s.step} className="pipe-chip">
+                              {s.step}: {s.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="skill-pill-matrix">
+                      {cat.filteredItems.map((item) => (
+                        <span key={item.name} className="skill-token">
+                          <span>{item.name}</span>
+                          <span className="skill-tier-tag">{item.tier}</span>
                         </span>
                       ))}
                     </div>
-                  </div>
-                )}
-
-                <div className="skill-pill-matrix">
-                  {cat.filteredItems.map((item) => (
-                    <span key={item.name} className="skill-token">
-                      <span>{item.name}</span>
-                      <span className="skill-tier-tag">{item.tier}</span>
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+                  </Tilt3D>
+                </Reveal3D>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
